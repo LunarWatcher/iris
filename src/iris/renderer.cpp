@@ -651,16 +651,12 @@ void Renderer::visit(const FunctionNode &node) {
         const_cast<DataObject*>(it.at(0))->push_back(*it.at(1));
         make_result(nullptr);
     } break;
-    case FunctionStorage::Operation::Reverse: {
+    case FunctionStorage::Operation::Reversed: {
         auto arg = get_arguments<1>(node);
         auto &arr = arg[0]->get<Array>();
-        Array reversed;
-        for(auto it = arr.rbegin(); it != arr.rend(); it++)
-        {
-            reversed.push_back(*it);
-        }
-        *const_cast<DataObject*>(arg.at(0)) = reversed;
-        make_result(nullptr);
+        Array reversed(arr.size());
+        std::reverse_copy(arr.begin(), arr.end(), reversed.begin());
+        make_result(reversed);
     } break;
     }
 }

@@ -70,7 +70,7 @@ public:
         Super,
         Join,
         Append,
-        Reverse,
+        Reversed,
         Callback,
         Macro,
         None,
@@ -124,7 +124,7 @@ private:
         {std::make_pair("super", 1), FunctionData {Operation::Super}},
         {std::make_pair("join", 2), FunctionData {Operation::Join}},
         {std::make_pair("append", 2), FunctionData {Operation::Append}},
-        {std::make_pair("reverse", 1), FunctionData {Operation::Reverse}},
+        {std::make_pair("reversed", 1), FunctionData {Operation::Reversed}},
     };
 
 public:
