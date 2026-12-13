@@ -32,6 +32,7 @@ add_executable(tests
 
     src/stdlib/AppendTests.cpp
     src/stdlib/ExistsTests.cpp
+    src/stdlib/ReversedTests.cpp
 )
 
 Include(FetchContent)
