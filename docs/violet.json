@@ -5,7 +5,8 @@
       "name": "LunarWatcher/iris",
       "url": "https://codeberg.org/LunarWatcher/iris",
       "license": "Iris is licensed under the <a href=\"https://codeberg.org/LunarWatcher/iris/src/branch/master/LICENSE\">MIT license</a>"
-    }
+    },
+    "release-url": "https://codeberg.org/LunarWatcher/iris/releases/tag"
   },
   "description": "Doc site for the iris templating engine",
   "exclude": [
