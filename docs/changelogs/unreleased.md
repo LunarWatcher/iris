@@ -1,0 +1,7 @@
+---
+{
+    "type": "changelog",
+    "hidden": true
+}
+---
+
