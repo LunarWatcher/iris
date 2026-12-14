@@ -2,11 +2,10 @@
 
 #include "iris/data/DataObject.hpp"
 #include <functional>
-#include <map>
+#include <unordered_map>
 #include <memory>
 #include <string>
 #include <string_view>
-#include <utility>
 #include <vector>
 
 namespace iris {
@@ -15,6 +14,7 @@ using Arguments = std::vector<const DataObject*>;
 using CallbackFunction = std::function<DataObject(Arguments& args, void*)>;
 using VoidCallbackFunction = std::function<void(Arguments& args, void*)>;
 class MacroStatementNode;
+
 
 /*!
  * \brief Class for builtin functions and user-defined callbacks.
@@ -88,47 +88,154 @@ public:
             : operation(Operation::Macro), callback(nullptr), macroCallback(macroCallback) {}
     };
 
+    using FuncMap = std::unordered_map<int, FunctionData>;
+    struct FunctionDef {
+        FuncMap signatures;
+        const bool isBuiltin;
+
+        FunctionDef()
+            : isBuiltin(false) {}
+        FunctionDef(
+            std::unordered_map<int, FunctionData>&& signatures
+        ) : signatures(std::move(signatures)), isBuiltin(true) {}
+    };
+
 private:
     const int VARIADIC {-1};
 
-    std::map<std::pair<std::string, int>, FunctionData> function_storage = {
-        {std::make_pair("at", 2), FunctionData {Operation::At}},
-        {std::make_pair("capitalize", 1), FunctionData {Operation::Capitalize}},
-        {std::make_pair("default", 2), FunctionData {Operation::Default}},
-        {std::make_pair("divisibleBy", 2), FunctionData {Operation::DivisibleBy}},
-        {std::make_pair("even", 1), FunctionData {Operation::Even}},
-        {std::make_pair("exists", 1), FunctionData {Operation::Exists}},
-        {std::make_pair("existsIn", 2), FunctionData {Operation::ExistsInObject}},
-        {std::make_pair("first", 1), FunctionData {Operation::First}},
-        {std::make_pair("float", 1), FunctionData {Operation::Float}},
-        {std::make_pair("int", 1), FunctionData {Operation::Int}},
-        {std::make_pair("isArray", 1), FunctionData {Operation::IsArray}},
-        {std::make_pair("isBoolean", 1), FunctionData {Operation::IsBoolean}},
-        {std::make_pair("isFloat", 1), FunctionData {Operation::IsFloat}},
-        {std::make_pair("isInteger", 1), FunctionData {Operation::IsInteger}},
-        {std::make_pair("isNumber", 1), FunctionData {Operation::IsNumber}},
-        {std::make_pair("isObject", 1), FunctionData {Operation::IsObject}},
-        {std::make_pair("isString", 1), FunctionData {Operation::IsString}},
-        {std::make_pair("last", 1), FunctionData {Operation::Last}},
-        {std::make_pair("length", 1), FunctionData {Operation::Length}},
-        {std::make_pair("lower", 1), FunctionData {Operation::Lower}},
-        {std::make_pair("max", 1), FunctionData {Operation::Max}},
-        {std::make_pair("min", 1), FunctionData {Operation::Min}},
-        {std::make_pair("odd", 1), FunctionData {Operation::Odd}},
-        {std::make_pair("range", 1), FunctionData {Operation::Range}},
-        {std::make_pair("replace", 3), FunctionData {Operation::Replace}},
-        {std::make_pair("round", 2), FunctionData {Operation::Round}},
-        {std::make_pair("sort", 1), FunctionData {Operation::Sort}},
-        {std::make_pair("upper", 1), FunctionData {Operation::Upper}},
-        {std::make_pair("super", 0), FunctionData {Operation::Super}},
-        {std::make_pair("super", 1), FunctionData {Operation::Super}},
-        {std::make_pair("join", 2), FunctionData {Operation::Join}},
-        {std::make_pair("append", 2), FunctionData {Operation::Append}},
-        {std::make_pair("reversed", 1), FunctionData {Operation::Reversed}},
+    std::unordered_map<std::string, FunctionDef> function_storage = {
+        {"at", FuncMap {
+                { 2, FunctionData {Operation::At} }
+            }
+        },
+        {"capitalize", FuncMap {
+                { 1, FunctionData {Operation::Capitalize} }
+            }
+        },
+        {"default", FuncMap {
+                { 2, FunctionData {Operation::Default} }
+            }
+        },
+        {"divisibleBy", FuncMap {
+                { 2, FunctionData {Operation::DivisibleBy} }
+            }
+        },
+        {"even", FuncMap {
+                { 1, FunctionData {Operation::Even} }
+            }
+        },
+        {"exists", FuncMap {
+                { 1, FunctionData {Operation::Exists} }
+            }
+        },
+        {"existsIn", FuncMap {
+                { 2, FunctionData {Operation::ExistsInObject} }
+            }
+        },
+        {"first", FuncMap {
+                { 1, FunctionData {Operation::First} }
+            }
+        },
+        {"float", FuncMap {
+                { 1, FunctionData {Operation::Float} }
+            }
+        },
+        {"int", FuncMap {
+                { 1, FunctionData {Operation::Int} }
+            }
+        },
+        {"isArray", FuncMap {
+                { 1, FunctionData {Operation::IsArray} }
+            }
+        },
+        {"isBoolean", FuncMap {
+                { 1, FunctionData {Operation::IsBoolean} }
+            }
+        },
+        {"isFloat", FuncMap {
+                { 1, FunctionData {Operation::IsFloat} }
+            }
+        },
+        {"isInteger", FuncMap {
+                { 1, FunctionData {Operation::IsInteger} }
+            }
+        },
+        {"isNumber", FuncMap {
+                { 1, FunctionData {Operation::IsNumber} }
+            }
+        },
+        {"isObject", FuncMap {
+                { 1, FunctionData {Operation::IsObject} }
+            }
+        },
+        {"isString", FuncMap {
+                { 1, FunctionData {Operation::IsString} }
+            }
+        },
+        {"last", FuncMap {
+                { 1, FunctionData {Operation::Last} }
+            }
+        },
+        {"length", FuncMap {
+                { 1, FunctionData {Operation::Length} }
+            }
+        },
+        {"lower", FuncMap {
+                { 1, FunctionData {Operation::Lower} }
+            }
+        },
+        {"max", FuncMap {
+                { 1, FunctionData {Operation::Max} }
+            }
+        },
+        {"min", FuncMap {
+                { 1, FunctionData {Operation::Min} }
+            }
+        },
+        {"odd", FuncMap {
+                { 1, FunctionData {Operation::Odd} }
+            }
+        },
+        {"range", FuncMap {
+                { 1, FunctionData {Operation::Range} }
+            }
+        },
+        {"replace", FuncMap {
+                { 3, FunctionData {Operation::Replace} }
+            }
+        },
+        {"round", FuncMap {
+                { 2, FunctionData {Operation::Round} }
+            }
+        },
+        {"sort", FuncMap {
+                { 1, FunctionData {Operation::Sort} }
+            }
+        },
+        {"upper", FuncMap {
+                { 1, FunctionData {Operation::Upper} }
+            }
+        },
+        {"super", FuncMap {
+                { 0, FunctionData {Operation::Super} },
+                { 1, FunctionData {Operation::Super} },
+            }
+        },
+        {"join", FuncMap {
+                { 2, FunctionData {Operation::Join} }
+            }
+        },
+        {"append", FuncMap {
+                { 2, FunctionData {Operation::Append} }
+            }
+        },
+        {"reversed", FuncMap {
+                { 1, FunctionData {Operation::Reversed} }
+            }
+        },
     };
 
 public:
-    void add_builtin(std::string_view name, int num_args, Operation op);
 
     void add_callback(std::string_view name, int num_args, const CallbackFunction& callback);
 
