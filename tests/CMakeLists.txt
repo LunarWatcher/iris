@@ -17,6 +17,7 @@ add_executable(tests
     src/rendering/LogicTests.cpp
     src/rendering/MacroTests.cpp
     src/rendering/OperatorTests.cpp
+    src/rendering/PipeFunctionTests.cpp
     src/rendering/SetTests.cpp
     src/rendering/SubstitutionTests.cpp
 
