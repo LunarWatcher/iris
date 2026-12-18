@@ -42,4 +42,18 @@ TEST_CASE_METHOD(
             "[1,-2]"
         );
     }
+
+    SECTION("Documentation examples") {
+        // If any of the tests here fail (and fail correctly due to design changes), pipe-syntax.md must be updated.
+        REQUIRE(
+            render("{{ [ 3, 2, 1 ] | sort }}")
+            ==
+            "[1,2,3]"
+        );
+        REQUIRE(
+            render(R"({{ { "k": "v"} | existsIn("k") }})")
+            ==
+            "true"
+        );
+    }
 }
