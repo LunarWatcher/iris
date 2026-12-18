@@ -3,6 +3,7 @@
 #include "iris/utils.hpp"
 #include <string>
 #include <vector>
+
 namespace iris {
 
 class DataObject;
@@ -14,9 +15,10 @@ class DataObject;
  * The input is a `.`-separated string, and is used to access nested variables.
  */
 struct DataPointer {
+    std::string rawPath;
     std::vector<std::string> path;
 
-    explicit DataPointer(std::string_view src) {
+    explicit DataPointer(std::string_view src) : rawPath(std::string(src)) {
         do {
             std::string_view part;
             // TODO: std::ranges::split? Pretty sure that's C++20
@@ -24,7 +26,7 @@ struct DataPointer {
                 src,
                 '.'
             );
-            path.push_back(std::string(part.begin(), part.end()));
+            path.push_back(std::string(part));
         } while (!src.empty());
     }
     explicit DataPointer(const std::string& src) : DataPointer(std::string_view(src)) {}
@@ -41,6 +43,7 @@ struct DataPointer {
     bool operator>(const DataPointer& other) const;
     bool operator<=(const DataPointer& other) const;
     bool operator>=(const DataPointer& other) const;
+    std::strong_ordering operator<=>(const DataPointer &other) const;
 };
 
 
