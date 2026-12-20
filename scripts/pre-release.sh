@@ -12,7 +12,7 @@ if [[ "$version" == "" || ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     exit 1
 fi
 
-mv docs/changelogs/unreleased.md docs/changelogs/$version.md
+mv docs/changelogs/unreleased.md docs/changelogs/v$version.md
 
 cat <<EOF > docs/changelogs/unreleased.md
 ---
